@@ -1,0 +1,375 @@
+/**
+ * AP One-Name Studies - public styles.
+ *
+ * Two display styles, chosen per study on the Settings tab:
+ *   .aponst-style-heritage  - serif display, warm paper tones, verdant + amber
+ *                           accents; matches the AP Family Trees front end.
+ *   .aponst-style-modern    - follows the theme's type; soft tinted blocks,
+ *                           rounded cards, filled chips.
+ * Shared structural rules first; skins below. Everything is scoped under
+ * .aponst-pub so themes are never touched.
+ */
+
+.aponst-pub {
+	--aponst-ink: #1a1a18;
+	--aponst-paper: #f4f2ec;
+	--aponst-verdant: #2f4a3f;
+	--aponst-stone: #6b6e6c;
+	--aponst-amber: #c4831a;
+	--aponst-tint: rgba(47, 74, 63, 0.06);
+	--aponst-line: rgba(26, 26, 24, 0.14);
+	margin: 2em 0;
+}
+
+/* ── Shared structure ─────────────────────────────────────────────────────── */
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-stats {
+	list-style: none;
+	margin: 1.2em 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-stats li {
+	margin: 0;
+	flex: 1 1 180px;
+	padding: 14px 18px;
+	text-align: center;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-stats li strong {
+	display: block;
+	font-size: 2em;
+	line-height: 1.15;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-variant-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 10px;
+	list-style: none;
+	margin: 0.7em 0 1.2em;
+	padding: 0;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-variant-list li {
+	padding: 0.2em 1em;
+	margin: 0;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-note {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95em;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-table th,
+.aponst-pub:not(.aponst-style-none) .aponst-pub-table td {
+	text-align: left;
+	padding: 0.5em 0.75em;
+	vertical-align: top;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-table .aponst-num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-bar {
+	display: inline-block;
+	height: 0.7em;
+	vertical-align: middle;
+	border-radius: 2px;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-search {
+	display: flex;
+	gap: 8px;
+	margin: 0.8em 0 1.2em;
+	max-width: 32em;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-search input[type="search"] {
+	flex: 1;
+	padding: 0.5em 0.9em;
+	border: 1px solid var(--aponst-line);
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-search button {
+	padding: 0.5em 1.4em;
+	cursor: pointer;
+	border: none;
+	background: var(--aponst-verdant);
+	color: var(--aponst-paper);
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-pagination {
+	margin: 1.2em 0;
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-page {
+	padding: 0.25em 0.85em;
+	text-decoration: none;
+	border: 1px solid var(--aponst-line);
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-page.current {
+	font-weight: 700;
+	background: var(--aponst-verdant);
+	color: var(--aponst-paper);
+	border-color: var(--aponst-verdant);
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-page.gap {
+	border: none;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-contact-form {
+	max-width: 34em;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-contact-form input[type="text"],
+.aponst-pub:not(.aponst-style-none) .aponst-pub-contact-form input[type="email"],
+.aponst-pub:not(.aponst-style-none) .aponst-pub-contact-form textarea {
+	width: 100%;
+	padding: 0.5em 0.8em;
+	border: 1px solid var(--aponst-line);
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-contact-form button {
+	padding: 0.6em 1.6em;
+	cursor: pointer;
+	border: none;
+	background: var(--aponst-verdant);
+	color: var(--aponst-paper);
+}
+
+.aponst-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	height: 1px;
+	overflow: hidden;
+}
+
+.aponst-pub-sent {
+	font-weight: 600;
+	color: var(--aponst-verdant);
+}
+
+.aponst-pub-error {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.aponst-pub:not(.aponst-style-none) .aponst-pub-credit,
+.aponst-pub:not(.aponst-style-none) .aponst-map-credit,
+.aponst-pub:not(.aponst-style-none) .aponst-map-note {
+	font-size: 0.8em;
+	opacity: 0.75;
+	margin: 6px 0 0;
+}
+
+/* Choropleth */
+.aponst-choropleth {
+	max-width: 560px;
+}
+
+.aponst-choropleth svg {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.aponst-map-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 10px 0 2px;
+	font-size: 0.85em;
+}
+
+.aponst-map-key {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.aponst-map-swatch {
+	width: 14px;
+	height: 14px;
+	display: inline-block;
+	border: 1px solid var(--aponst-line);
+	border-radius: 2px;
+}
+
+/* ── HERITAGE - matches the AP Family Trees front end ─────────────────────── */
+
+/* The whole block reads like a printed register: serif throughout, not
+   just headings (form controls keep the browser/theme UI font). */
+.aponst-style-heritage,
+.aponst-style-heritage p,
+.aponst-style-heritage li,
+.aponst-style-heritage td {
+	font-family: Georgia, 'Times New Roman', serif;
+	color: var(--aponst-ink);
+}
+
+.aponst-style-heritage .aponst-pub-title,
+.aponst-style-heritage h3,
+.aponst-style-heritage h4 {
+	font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+	color: var(--aponst-ink);
+	letter-spacing: -0.01em;
+}
+
+.aponst-style-heritage h3 {
+	border-bottom: 2px solid var(--aponst-verdant);
+	padding-bottom: 0.3em;
+	display: inline-block;
+}
+
+.aponst-style-heritage .aponst-pub-stats li {
+	background: var(--aponst-paper);
+	border: 1px solid var(--aponst-line);
+	border-top: 3px solid var(--aponst-verdant);
+}
+
+.aponst-style-heritage .aponst-pub-stats li strong {
+	font-family: 'Libre Baskerville', Georgia, serif;
+	color: var(--aponst-verdant);
+}
+
+.aponst-style-heritage .aponst-pub-variant-list li {
+	border: 1px solid var(--aponst-verdant);
+	border-radius: 999px;
+	color: var(--aponst-verdant);
+	background: transparent;
+}
+
+.aponst-style-heritage .aponst-pub-deviants li {
+	border: 1px dashed var(--aponst-amber);
+	color: var(--aponst-amber);
+}
+
+.aponst-style-heritage .aponst-pub-table thead th {
+	background: var(--aponst-paper);
+	border-top: 2px solid var(--aponst-verdant);
+	border-bottom: 1px solid var(--aponst-line);
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 0.78em;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--aponst-stone);
+	font-weight: 600;
+}
+
+.aponst-style-heritage .aponst-map-legend,
+.aponst-style-heritage .aponst-map-note,
+.aponst-style-heritage .aponst-map-credit,
+.aponst-style-heritage .aponst-pub-credit {
+	font-family: Georgia, 'Times New Roman', serif;
+}
+
+.aponst-style-heritage .aponst-pub-table td {
+	border-bottom: 1px solid rgba(26, 26, 24, 0.08);
+}
+
+.aponst-style-heritage .aponst-pub-table tbody tr:hover td {
+	background: rgba(47, 74, 63, 0.04);
+}
+
+.aponst-style-heritage .aponst-pub-bar {
+	background: var(--aponst-verdant);
+	opacity: 0.45;
+}
+
+.aponst-style-heritage .aponst-choropleth {
+	background: var(--aponst-paper);
+	border: 1px solid var(--aponst-line);
+	padding: 16px;
+}
+
+.aponst-style-heritage .aponst-pub-search input[type="search"],
+.aponst-style-heritage .aponst-pub-contact-form input,
+.aponst-style-heritage .aponst-pub-contact-form textarea {
+	background: #fff;
+	border-color: var(--aponst-line);
+}
+
+/* ── MODERN - tinted blocks, theme typography ─────────────────────────────── */
+
+.aponst-style-modern .aponst-pub-title,
+.aponst-style-modern h3,
+.aponst-style-modern h4 {
+	letter-spacing: -0.02em;
+}
+
+.aponst-style-modern .aponst-pub-stats li {
+	background: var(--aponst-tint);
+	border-radius: 12px;
+}
+
+.aponst-style-modern .aponst-pub-stats li strong {
+	color: var(--aponst-verdant);
+}
+
+.aponst-style-modern .aponst-pub-variant-list li {
+	background: var(--aponst-verdant);
+	color: var(--aponst-paper);
+	border-radius: 999px;
+}
+
+.aponst-style-modern .aponst-pub-deviants li {
+	background: rgba(196, 131, 26, 0.15);
+	color: #7a5410;
+}
+
+.aponst-style-modern .aponst-pub-table {
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.aponst-style-modern .aponst-pub-table thead th {
+	background: var(--aponst-verdant);
+	color: var(--aponst-paper);
+	font-weight: 600;
+	font-size: 0.85em;
+}
+
+.aponst-style-modern .aponst-pub-table tbody tr:nth-child(even) td {
+	background: var(--aponst-tint);
+}
+
+.aponst-style-modern .aponst-pub-bar {
+	background: var(--aponst-verdant);
+	opacity: 0.55;
+	border-radius: 999px;
+}
+
+.aponst-style-modern .aponst-choropleth {
+	background: var(--aponst-tint);
+	border-radius: 12px;
+	padding: 16px;
+}
+
+.aponst-style-modern .aponst-pub-search input[type="search"],
+.aponst-style-modern .aponst-pub-contact-form input,
+.aponst-style-modern .aponst-pub-contact-form textarea {
+	border-radius: 8px;
+}
+
+.aponst-style-modern .aponst-pub-search button,
+.aponst-style-modern .aponst-pub-contact-form button,
+.aponst-style-modern .aponst-pub-page {
+	border-radius: 8px;
+}

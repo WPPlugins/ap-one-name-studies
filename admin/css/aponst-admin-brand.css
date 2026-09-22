@@ -1,0 +1,1612 @@
+/**
+ * AP One-Name Studies - Brand Administration Styles
+ *
+ * Applies the AncestorPress brand system (Ink, Paper, Verdant, Stone, Amber)
+ * to all plugin admin pages. Loaded only on AncestorPress screens via
+ * APONST_Admin::enqueue_brand_styles().
+ *
+ * Colour palette:
+ *   Ink:     #1A1A18  primary near-black
+ *   Paper:   #F4F2EC  warm off-white background
+ *   Verdant: #2F4A3F  deep forest green, primary brand colour
+ *   Stone:   #6B6E6C  muted grey, supporting use
+ *   Amber:   #C4831A  accent - CTAs, highlights, badges only
+ *
+ * Typography (no remote fonts - system stacks only):
+ *   Headings: Libre Baskerville if installed locally, else Georgia serif
+ *   UI:       Inter if installed locally, else the system sans stack
+ */
+
+/* ── Variables ─────────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin {
+    --aponst-ink:        #1A1A18;
+    --aponst-paper:      #F4F2EC;
+    --aponst-verdant:    #2F4A3F;
+    --aponst-stone:      #6B6E6C;
+    --aponst-amber:      #C4831A;
+    --aponst-border:     rgba(26, 26, 24, 0.10);
+    --aponst-border-med: rgba(26, 26, 24, 0.18);
+    --aponst-white:      #ffffff;
+}
+
+/* ── Page wrapper ───────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin {
+    background: var(--aponst-paper);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--aponst-ink);
+}
+
+/* ── Plugin header ──────────────────────────────────────────────────────────── */
+
+.aponst-plugin-header {
+    background: var(--aponst-ink);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 2px solid var(--aponst-amber);
+    /* Fill the wrap's natural width exactly - no breakout.
+       WordPress .wrap has margin: 10px 20px 0 2px so pulling to
+       its edges gives consistent equal alignment with all page content. */
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: -10px;
+    margin-bottom: 24px;
+    padding: 0 22px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Inter', sans-serif;
+}
+
+.aponst-ph-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.aponst-ph-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--aponst-verdant);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+}
+
+.aponst-ph-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.aponst-ph-wordmark {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--aponst-paper);
+    letter-spacing: -0.02em;
+    display: block;
+}
+
+.aponst-ph-tagline {
+    font-size: 9px;
+    color: rgba(244, 242, 236, 0.60);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: block;
+}
+
+.aponst-ph-plan {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+}
+
+.aponst-ph-plan-label {
+    color: rgba(244, 242, 236, 0.70);
+}
+
+.aponst-ph-plan-unlimited {
+    color: var(--aponst-amber);
+    font-weight: 500;
+}
+
+.aponst-ph-help {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(244, 242, 236, 0.65);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border: 1px solid rgba(244, 242, 236, 0.22);
+    border-radius: 3px;
+    cursor: pointer;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.15s;
+}
+
+.aponst-ph-help:hover {
+    color: var(--aponst-paper);
+    border-color: rgba(244, 242, 236, 0.45);
+    background: rgba(244, 242, 236, 0.07);
+}
+
+.aponst-ph-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/* ── Page heading ───────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .wp-heading-inline {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--aponst-ink);
+    letter-spacing: -0.025em;
+}
+
+.wrap.aponst-admin .wp-header-end {
+    margin-bottom: 16px;
+    border-top-color: var(--aponst-border-med);
+}
+
+.wrap.aponst-admin h2 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    color: var(--aponst-ink);
+    letter-spacing: -0.02em;
+}
+
+/* ── Postboxes (cards) ──────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .postbox {
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 5px;
+    box-shadow: none;
+    background: var(--aponst-white);
+}
+
+.wrap.aponst-admin .postbox .postbox-header {
+    background: var(--aponst-verdant);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    padding: 0;
+    min-height: 0;
+}
+
+.wrap.aponst-admin .postbox .postbox-header h2.hndle {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--aponst-paper);
+    letter-spacing: -0.01em;
+    padding: 10px 16px;
+    cursor: default;
+    width: 100%;
+}
+
+.wrap.aponst-admin .postbox .postbox-header .hndle-settings {
+    display: none;
+}
+
+.wrap.aponst-admin .postbox .inside {
+    padding: 16px;
+    margin: 0;
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin table.widefat,
+.wrap.aponst-admin .aponst-data-table {
+    border: none;
+    box-shadow: none;
+    background: var(--aponst-white);
+}
+
+.wrap.aponst-admin table.widefat th,
+.wrap.aponst-admin .aponst-data-table th {
+    background: var(--aponst-paper);
+    color: var(--aponst-stone);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 9px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--aponst-border-med);
+    white-space: nowrap;
+}
+
+.wrap.aponst-admin table.widefat th abbr,
+.wrap.aponst-admin .aponst-data-table th abbr {
+    text-decoration: underline dotted;
+    text-underline-offset: 2px;
+    cursor: help;
+}
+
+.wrap.aponst-admin table.widefat td,
+.wrap.aponst-admin .aponst-data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(26, 26, 24, 0.05);
+    color: var(--aponst-ink);
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    vertical-align: middle;
+    background: transparent;
+}
+
+.wrap.aponst-admin table.widefat tr:last-child td,
+.wrap.aponst-admin .aponst-data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.wrap.aponst-admin table.widefat tr:hover td,
+.wrap.aponst-admin .aponst-data-table tr:hover td {
+    background: rgba(47, 74, 63, 0.03);
+}
+
+/* ── GEDCOM reference monospace chips ───────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-gedcom-ref {
+    font-family: monospace;
+    font-size: 10px;
+    color: var(--aponst-stone);
+    background: var(--aponst-paper);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--aponst-border);
+}
+
+/* ── Living person dot ──────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-living-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--aponst-amber);
+    vertical-align: middle;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .button-primary,
+.wrap.aponst-admin input[type="submit"].button-primary {
+    background: var(--aponst-verdant);
+    border-color: var(--aponst-verdant);
+    color: var(--aponst-paper);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    text-shadow: none;
+    box-shadow: none;
+    border-radius: 4px;
+}
+
+.wrap.aponst-admin .button-primary:hover,
+.wrap.aponst-admin input[type="submit"].button-primary:hover {
+    background: #243d33;
+    border-color: #243d33;
+    color: var(--aponst-paper);
+    box-shadow: none;
+}
+
+.wrap.aponst-admin .button-primary:focus,
+.wrap.aponst-admin input[type="submit"].button-primary:focus {
+    box-shadow: 0 0 0 2px rgba(47, 74, 63, 0.35);
+    border-color: var(--aponst-verdant);
+    outline: none;
+}
+
+.wrap.aponst-admin .button-secondary {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    border-radius: 4px;
+    background: transparent;
+    border-color: var(--aponst-border-med);
+    color: var(--aponst-ink);
+}
+
+.wrap.aponst-admin .button-secondary:hover {
+    background: rgba(26, 26, 24, 0.04);
+    border-color: var(--aponst-stone);
+    color: var(--aponst-ink);
+}
+
+/* ── Form inputs ─────────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin input[type="text"],
+.wrap.aponst-admin input[type="number"],
+.wrap.aponst-admin input[type="email"],
+.wrap.aponst-admin input[type="url"],
+.wrap.aponst-admin input[type="search"],
+.wrap.aponst-admin input[type="file"],
+.wrap.aponst-admin select,
+.wrap.aponst-admin textarea {
+    font-family: 'Inter', sans-serif;
+    border-color: var(--aponst-border-med);
+    background: var(--aponst-white);
+    color: var(--aponst-ink);
+    border-radius: 4px;
+}
+
+.wrap.aponst-admin input[type="text"]:focus,
+.wrap.aponst-admin input[type="number"]:focus,
+.wrap.aponst-admin select:focus,
+.wrap.aponst-admin textarea:focus {
+    border-color: var(--aponst-verdant);
+    box-shadow: 0 0 0 2px rgba(47, 74, 63, 0.15);
+    outline: none;
+}
+
+.wrap.aponst-admin .form-table th {
+    color: var(--aponst-ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.wrap.aponst-admin .form-table .description,
+.wrap.aponst-admin p.description {
+    color: var(--aponst-stone);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+}
+
+/* ── Filter bar ──────────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: var(--aponst-white);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 5px;
+}
+
+.wrap.aponst-admin .aponst-filter-bar select,
+.wrap.aponst-admin .aponst-filter-bar input[type="text"],
+.wrap.aponst-admin .aponst-filter-bar input[type="search"] {
+    font-size: 11px;
+    padding: 5px 8px;
+    background: var(--aponst-paper);
+}
+
+.wrap.aponst-admin .aponst-filter-bar select {
+    min-width: 180px;
+}
+
+.wrap.aponst-admin .aponst-filter-count {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--aponst-stone);
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Notices ─────────────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-notice-verdant {
+    background: rgba(47, 74, 63, 0.07);
+    border: none;
+    border-left: 3px solid var(--aponst-verdant);
+    border-radius: 0 4px 4px 0;
+    padding: 9px 14px;
+    font-size: 11px;
+    color: var(--aponst-verdant);
+    font-weight: 500;
+    margin-bottom: 14px;
+    box-shadow: none;
+}
+
+.wrap.aponst-admin .aponst-notice-amber {
+    background: rgba(196, 131, 26, 0.08);
+    border: none;
+    border-left: 3px solid var(--aponst-amber);
+    border-radius: 0 4px 4px 0;
+    padding: 9px 14px;
+    font-size: 11px;
+    color: #7a5410;
+    margin-bottom: 14px;
+    box-shadow: none;
+}
+
+/* ── Section dividers ────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 14px;
+}
+
+.wrap.aponst-admin .aponst-section-divider span {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--aponst-stone);
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-section-divider hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid var(--aponst-border-med);
+    margin: 0;
+}
+
+/* ── Migration Tools specifics ───────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-migrate-summary.widefat {
+    width: auto;
+    margin-bottom: 16px;
+}
+
+.wrap.aponst-admin .aponst-migrate-summary th,
+.wrap.aponst-admin .aponst-migrate-summary td {
+    text-align: center;
+    padding: 8px 20px;
+}
+
+.wrap.aponst-admin .aponst-migration-stat-grid {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    max-width: 360px;
+}
+
+.wrap.aponst-admin .aponst-migration-stat {
+    flex: 1;
+    background: var(--aponst-paper);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 5px;
+    padding: 10px 12px;
+    text-align: center;
+}
+
+.wrap.aponst-admin .aponst-migration-stat .n {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--aponst-ink);
+    display: block;
+    line-height: 1.2;
+}
+
+.wrap.aponst-admin .aponst-migration-stat .l {
+    font-size: 9px;
+    color: var(--aponst-stone);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Action links in tables ──────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-action-edit {
+    color: var(--aponst-verdant);
+    font-weight: 500;
+    font-size: 11px;
+}
+
+.wrap.aponst-admin .aponst-action-edit:hover {
+    color: #243d33;
+}
+
+.wrap.aponst-admin .aponst-action-delete {
+    color: #b33;
+    font-size: 11px;
+}
+
+/* ── Member edit save bar ────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-save-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--aponst-border-med);
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.wrap.aponst-admin .aponst-save-bar .aponst-ref-meta {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--aponst-stone);
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Checkbox rows ───────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin input[type="checkbox"] {
+    accent-color: var(--aponst-verdant);
+}
+
+/* ── Navigation tabs (Migration Tools) ──────────────────────────────────────── */
+
+.wrap.aponst-admin .nav-tab-wrapper {
+    border-bottom-color: var(--aponst-border-med);
+    background: transparent;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.wrap.aponst-admin .nav-tab {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--aponst-stone);
+    border-color: transparent;
+    background: transparent;
+    margin-bottom: -1px;
+}
+
+.wrap.aponst-admin .nav-tab:hover {
+    color: var(--aponst-ink);
+    background: transparent;
+}
+
+.wrap.aponst-admin .nav-tab-active,
+.wrap.aponst-admin .nav-tab-active:hover {
+    color: var(--aponst-verdant);
+    border-bottom-color: var(--aponst-verdant);
+    background: transparent;
+}
+
+/* ── Tab content padding ─────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-tab-content {
+    padding-top: 18px;
+}
+
+/* ── Hide the WordPress native Help button ───────────────────────────────────
+   Our plugin header provides a Help button that opens the same panel.
+   Hiding the native WP button prevents duplication. Loaded only on
+   AncestorPress screens via enqueue_brand_styles(). */
+#contextual-help-link-wrap {
+    display: none !important;
+}
+
+/* ── Section cards ────────────────────────────────────────────────────────────
+   Clean white bordered cards. Section headings (.aponst-section-heading) sit
+   above the card as plain h2 elements - no Verdant header bar inside the card.
+   Postboxes (Edit Member etc.) keep their Verdant header treatment separately. */
+
+.wrap.aponst-admin .aponst-section-card {
+    background: var(--aponst-white);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.wrap.aponst-admin .aponst-table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.wrap.aponst-admin .aponst-section-heading {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--aponst-ink);
+    letter-spacing: -0.02em;
+    margin: 20px 0 10px;
+}
+
+.wrap.aponst-admin .aponst-section-card .form-table {
+    margin: 0;
+}
+
+.wrap.aponst-admin .aponst-section-card .form-table th {
+    padding-left: 0;
+    width: 160px;
+}
+
+.wrap.aponst-admin .aponst-section-card .form-table tr {
+    border-bottom: 1px solid rgba(26,26,24,0.06);
+}
+
+.wrap.aponst-admin .aponst-section-card .form-table tr:last-child {
+    border-bottom: none;
+}
+
+/* ── Intro card (icon + description) ─────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-intro-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--aponst-white);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.wrap.aponst-admin .aponst-intro-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--aponst-verdant);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wrap.aponst-admin .aponst-intro-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--aponst-stone);
+    line-height: 1.6;
+}
+
+/* ── Stacked field layout ────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-field-group {
+    margin-bottom: 18px;
+}
+
+.wrap.aponst-admin .aponst-field-group:last-of-type {
+    margin-bottom: 0;
+}
+
+.wrap.aponst-admin .aponst-field-label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--aponst-ink);
+    margin-bottom: 6px;
+}
+
+.wrap.aponst-admin .aponst-field-input {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    padding: 7px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 4px;
+    background: var(--aponst-white);
+    color: var(--aponst-ink);
+}
+
+.wrap.aponst-admin .aponst-field-input:focus {
+    border-color: var(--aponst-verdant);
+    box-shadow: 0 0 0 2px rgba(47,74,63,0.15);
+    outline: none;
+}
+
+.wrap.aponst-admin input.aponst-file-input {
+    display: block;
+    max-width: 480px;
+    padding: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 4px;
+    background: var(--aponst-white);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.wrap.aponst-admin .aponst-field-desc {
+    font-size: 11px;
+    color: var(--aponst-stone);
+    margin: 5px 0 0;
+}
+
+/* ── Button with icon ────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-btn-upload {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ── Tips card ────────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-tips-card {
+    background: var(--aponst-paper);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 16px;
+}
+
+.wrap.aponst-admin .aponst-tips-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.wrap.aponst-admin .aponst-tips-circle-i {
+    width: 22px;
+    height: 22px;
+    background: var(--aponst-verdant);
+    color: var(--aponst-paper);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.wrap.aponst-admin .aponst-tips-card-title {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--aponst-ink);
+    letter-spacing: -0.01em;
+}
+
+.wrap.aponst-admin .aponst-tips-check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wrap.aponst-admin .aponst-tips-check-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    font-size: 12px;
+    color: var(--aponst-stone);
+    margin-bottom: 7px;
+    line-height: 1.5;
+}
+
+.wrap.aponst-admin .aponst-tips-check-list li::before {
+    content: '\2713';
+    color: var(--aponst-verdant);
+    font-weight: 700;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* ── Nav tabs: increase specificity to override WP defaults ──────────────── */
+
+#wpbody .wrap.aponst-admin .nav-tab-wrapper .nav-tab-active,
+#wpbody .wrap.aponst-admin .nav-tab-wrapper .nav-tab-active:hover {
+    color: var(--aponst-verdant);
+    border-bottom: 2px solid var(--aponst-verdant);
+    background: transparent;
+    outline: none;
+}
+
+/* ── All Members filter bar ──────────────────────────────────────────────── */
+
+.wrap.aponst-admin form.aponst-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--aponst-white);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 5px;
+    margin-bottom: 8px !important;
+}
+
+.wrap.aponst-admin form.aponst-filter-bar select,
+.wrap.aponst-admin form.aponst-filter-bar input[type="search"],
+.wrap.aponst-admin form.aponst-filter-bar input[type="text"] {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    padding: 5px 9px;
+    border-color: var(--aponst-border-med);
+    background: var(--aponst-paper);
+    color: var(--aponst-ink);
+    border-radius: 4px;
+}
+
+/* ── Charts: table inside section card ───────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-section-card .wp-list-table.widefat {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* ── Filter card ─────────────────────────────────────────────────────────────
+   Replaces the old .aponst-filter-bar. Labels sit above each field. */
+
+.wrap.aponst-admin .aponst-filter-card {
+    background: var(--aponst-white);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.wrap.aponst-admin .aponst-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.wrap.aponst-admin .aponst-filter-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--aponst-ink);
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-filter-field select {
+    min-width: 200px;
+    padding: 7px 10px;
+    font-size: 12px;
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    background: var(--aponst-white);
+    color: var(--aponst-ink);
+}
+
+.wrap.aponst-admin .aponst-filter-search {
+    flex: 1;
+}
+
+.wrap.aponst-admin .aponst-search-wrap {
+    position: relative;
+}
+
+.wrap.aponst-admin .aponst-search-wrap svg {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--aponst-stone);
+    pointer-events: none;
+}
+
+.wrap.aponst-admin .aponst-search-wrap input {
+    width: 100%;
+    padding: 7px 10px 7px 30px;
+    font-size: 12px;
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    background: var(--aponst-white);
+    color: var(--aponst-ink);
+    box-sizing: border-box;
+}
+
+.wrap.aponst-admin .aponst-filter-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+/* ── Count row ───────────────────────────────────────────────────────────────
+   Icon circle + "X found" summary line. */
+
+.wrap.aponst-admin .aponst-count-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.wrap.aponst-admin .aponst-count-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(47, 74, 63, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--aponst-verdant);
+}
+
+.wrap.aponst-admin .aponst-count-strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--aponst-ink);
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-count-sub {
+    font-size: 12px;
+    color: var(--aponst-stone);
+    margin-left: 6px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Page title action button (primary style) ────────────────────────────── */
+
+.wrap.aponst-admin a.page-title-action.aponst-btn-primary {
+    background: var(--aponst-verdant);
+    border: 1px solid var(--aponst-verdant);
+    color: var(--aponst-paper);
+    text-shadow: none;
+    box-shadow: none;
+    border-radius: 4px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    vertical-align: middle;
+}
+
+.wrap.aponst-admin a.page-title-action.aponst-btn-primary:hover {
+    background: #243d33;
+    border-color: #243d33;
+    color: var(--aponst-paper);
+}
+
+/* ── Options cards ───────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-options-card {
+    background: var(--aponst-white);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.wrap.aponst-admin .aponst-options-section-title {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--aponst-ink);
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--aponst-border);
+}
+
+.wrap.aponst-admin .aponst-options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--aponst-border);
+    gap: 20px;
+}
+
+.wrap.aponst-admin .aponst-options-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.wrap.aponst-admin .aponst-options-label-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.wrap.aponst-admin .aponst-options-label {
+    font-size: 13px;
+    color: var(--aponst-ink);
+    font-family: 'Inter', sans-serif;
+    display: block;
+}
+
+.wrap.aponst-admin .aponst-options-desc {
+    font-size: 11px;
+    color: var(--aponst-stone);
+    margin-top: 3px;
+    display: block;
+    line-height: 1.5;
+}
+
+/* ── Toggle switch ───────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-toggle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.wrap.aponst-admin .aponst-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.wrap.aponst-admin .aponst-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #ccc;
+    border-radius: 24px;
+    transition: background 0.25s;
+}
+
+.wrap.aponst-admin .aponst-toggle-slider::before {
+    position: absolute;
+    content: '';
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.25s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.wrap.aponst-admin .aponst-toggle input:checked + .aponst-toggle-slider {
+    background: var(--aponst-verdant);
+}
+
+.wrap.aponst-admin .aponst-toggle input:checked + .aponst-toggle-slider::before {
+    transform: translateX(20px);
+}
+
+.wrap.aponst-admin .aponst-toggle input:focus + .aponst-toggle-slider {
+    box-shadow: 0 0 0 2px rgba(47, 74, 63, 0.3);
+}
+
+/* ── Shortcode reference rows ─────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-shortcode-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--aponst-border);
+}
+
+.wrap.aponst-admin .aponst-shortcode-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.wrap.aponst-admin .aponst-shortcode-label {
+    font-size: 12px;
+    color: var(--aponst-stone);
+    min-width: 200px;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-shortcode-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+}
+
+.wrap.aponst-admin input.aponst-shortcode-input {
+    flex: 1;
+    font-family: monospace;
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 4px;
+    background: var(--aponst-paper);
+    color: var(--aponst-ink);
+    cursor: text;
+}
+
+.wrap.aponst-admin .aponst-copy-btn {
+    background: transparent;
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 4px;
+    padding: 5px 7px;
+    cursor: pointer;
+    color: var(--aponst-stone);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.wrap.aponst-admin .aponst-copy-btn:hover {
+    border-color: var(--aponst-verdant);
+    color: var(--aponst-verdant);
+}
+
+/* ── Freemius page header (appears via admin_notices) ─────────────────────── */
+
+.aponst-freemius-header {
+    --aponst-ink:     #1A1A18;
+    --aponst-paper:   #F4F2EC;
+    --aponst-verdant: #2F4A3F;
+    --aponst-stone:   #6B6E6C;
+    --aponst-amber:   #C4831A;
+    margin: -5px -20px 0;
+}
+
+.aponst-freemius-header .aponst-plugin-header {
+    width: 100%;
+    margin: 0;
+}
+
+/* ── Dashboard ────────────────────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-dashboard-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.wrap.aponst-admin .aponst-dashboard-title {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--aponst-ink);
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+
+.wrap.aponst-admin .aponst-btn-lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+/* Tree overview card */
+.wrap.aponst-admin .aponst-tree-overview-card {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.wrap.aponst-admin .aponst-tree-overview-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    flex: 2;
+}
+
+.wrap.aponst-admin .aponst-tree-overview-identity > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.wrap.aponst-admin .aponst-tree-overview-name {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 17px;
+    color: var(--aponst-ink);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+.wrap.aponst-admin .aponst-tree-overview-date {
+    font-size: 11px;
+    color: var(--aponst-stone);
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-tree-overview-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 20px 24px;
+    border-left: 1px solid var(--aponst-border);
+    flex: 1;
+}
+
+.wrap.aponst-admin .aponst-tree-overview-shortcode {
+    flex: 2.5;
+}
+
+.wrap.aponst-admin .aponst-stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--aponst-stone);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-stat-number {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--aponst-ink);
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+/* Dashboard two-column grid */
+.wrap.aponst-admin .aponst-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* Quick start steps */
+.wrap.aponst-admin .aponst-quickstart-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    font-size: 13px;
+    color: var(--aponst-ink);
+    line-height: 1.5;
+}
+
+.wrap.aponst-admin .aponst-step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--aponst-paper);
+    border: 1px solid var(--aponst-border-med);
+    color: var(--aponst-stone);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-quickstart-divider {
+    height: 1px;
+    background: var(--aponst-border);
+    margin: 0;
+}
+
+.wrap.aponst-admin .aponst-doc-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--aponst-verdant);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.wrap.aponst-admin .aponst-doc-link:hover {
+    text-decoration: underline;
+    color: var(--aponst-verdant);
+}
+
+/* Quick actions */
+.wrap.aponst-admin .aponst-quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.wrap.aponst-admin .aponst-quick-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 8px;
+    background: var(--aponst-paper);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 11px;
+    color: var(--aponst-ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.15s;
+}
+
+.wrap.aponst-admin .aponst-quick-action-btn svg {
+    color: var(--aponst-verdant);
+}
+
+.wrap.aponst-admin .aponst-quick-action-btn:hover {
+    background: var(--aponst-white);
+    border-color: var(--aponst-verdant);
+    color: var(--aponst-verdant);
+}
+
+/* Tip box inside Quick actions */
+.wrap.aponst-admin .aponst-tip-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--aponst-paper);
+    border: 1px solid var(--aponst-border-med);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--aponst-stone);
+    line-height: 1.6;
+}
+
+.wrap.aponst-admin .aponst-tip-box .aponst-tips-circle-i {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.wrap.aponst-admin .aponst-tip-box p {
+    margin: 0;
+}
+
+.wrap.aponst-admin .aponst-tip-box a {
+    color: var(--aponst-verdant);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ── All Trees enhancements ──────────────────────────────────────────────── */
+
+.wrap.aponst-admin .aponst-tree-badges {
+    display: flex;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+.wrap.aponst-admin .aponst-tree-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: var(--aponst-stone);
+    background: var(--aponst-paper);
+    border: 1px solid var(--aponst-border);
+    border-radius: 10px;
+    padding: 2px 7px;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-status-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--aponst-verdant);
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-info-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--aponst-stone);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+}
+
+/* ── Two-column form grid (Charts, Edit Member) ─────────────────────────────
+   Responsive: single column below 640px, two/three columns above. */
+
+.wrap.aponst-admin .aponst-form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+    align-items: start;
+}
+
+.wrap.aponst-admin .aponst-form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 24px;
+    align-items: start;
+}
+
+.wrap.aponst-admin .aponst-form-col {
+    min-width: 0;
+}
+
+/* form-table inside a grid column - remove WP's min-width so it fits */
+.wrap.aponst-admin .aponst-form-col .form-table {
+    width: 100%;
+}
+
+.wrap.aponst-admin .aponst-form-col .form-table th {
+    width: auto;
+    padding-left: 0;
+    padding-right: 12px;
+}
+
+/* Row spanning - for fields that should take full width */
+.wrap.aponst-admin .aponst-col-span-2 {
+    grid-column: span 2;
+}
+
+/* Responsive collapse */
+@media (max-width: 720px) {
+    .wrap.aponst-admin .aponst-form-grid-2,
+    .wrap.aponst-admin .aponst-form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .wrap.aponst-admin .aponst-col-span-2 {
+        grid-column: span 1;
+    }
+}
+
+/* Fieldset-style group within a postbox - replaces form-table rows */
+.wrap.aponst-admin .aponst-field-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(26,26,24,0.06);
+    font-size: 13px;
+}
+
+.wrap.aponst-admin .aponst-field-row:last-child {
+    border-bottom: none;
+}
+
+.wrap.aponst-admin .aponst-field-row-label {
+    flex: 0 0 160px;
+    font-weight: 500;
+    color: var(--aponst-ink);
+    padding-top: 6px;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .aponst-field-row-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.wrap.aponst-admin .aponst-field-row-control input[type="text"],
+.wrap.aponst-admin .aponst-field-row-control input[type="number"],
+.wrap.aponst-admin .aponst-field-row-control select {
+    width: 100%;
+    max-width: 360px;
+}
+
+/* Compact checkbox row */
+.wrap.aponst-admin .aponst-check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--aponst-ink);
+    cursor: pointer;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.wrap.aponst-admin .aponst-check-label:last-child {
+    margin-bottom: 0;
+}
+
+.wrap.aponst-admin .aponst-check-label input[type="checkbox"] {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .wrap.aponst-admin .aponst-field-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+    .wrap.aponst-admin .aponst-field-row-label {
+        flex: none;
+        padding-top: 0;
+    }
+}
+
+/* ── One-Name Studies additions (on top of the ported suite standard) ─────── */
+
+/* Plain h1 on study pages gets the display treatment too. */
+.wrap.aponst-admin h1 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--aponst-ink);
+    letter-spacing: -0.03em;
+}
+
+/* Sub-view links (Distribution: Table | Map | Assign). */
+.wrap.aponst-admin .subsubsub a {
+    color: var(--aponst-stone);
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin .subsubsub a.current {
+    color: var(--aponst-verdant);
+    font-weight: 600;
+}
+
+/* Study setup: primary action. */
+.wrap.aponst-admin a.page-title-action {
+    background: var(--aponst-verdant);
+    border: 1px solid var(--aponst-verdant);
+    color: var(--aponst-paper);
+    text-shadow: none;
+    box-shadow: none;
+    border-radius: 4px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+.wrap.aponst-admin a.page-title-action:hover {
+    background: #243d33;
+    border-color: #243d33;
+    color: var(--aponst-paper);
+}
+
+/* Occurrence entry grid inherits the brand type + colours. */
+.wrap.aponst-admin .aponst-occ-grid label {
+    font-family: 'Inter', sans-serif;
+    color: var(--aponst-ink);
+}
+
+.wrap.aponst-admin .aponst-occ-grid .description {
+    color: var(--aponst-stone);
+}
+
+/* Variant/deviant badges recoloured to the palette. */
+.wrap.aponst-admin .aponst-badge-variant {
+    background: rgba(47, 74, 63, 0.12);
+    color: var(--aponst-verdant);
+}
+
+.wrap.aponst-admin .aponst-badge-deviant {
+    background: rgba(196, 131, 26, 0.14);
+    color: #7a5410;
+}
+
+.wrap.aponst-admin .aponst-delete-link {
+    color: #b33;
+}
+
+/* Import guide steps (inside the tips card). */
+.wrap.aponst-admin .aponst-guide-steps {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.wrap.aponst-admin .aponst-guide-steps li {
+    font-size: 12px;
+    color: var(--aponst-stone);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.wrap.aponst-admin .aponst-guide-steps li strong {
+    color: var(--aponst-ink);
+}
