@@ -9,9 +9,9 @@
  *
  * @wordpress-plugin
  * Plugin Name:       AP One-Name Studies
- * Plugin URI:        https://ancestorpress.com/one-name-studies/
+ * Plugin URI:        https://ancestorpress.com/ap-one-name-studies-wordpress-plugin/
  * Description:       Publish your one-name study on your own WordPress site: surname variants, a searchable occurrence index, distribution maps and full data export - your data in your own database.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APONST_VERSION', '1.1.0' );
+define( 'APONST_VERSION', '1.2.0' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -209,6 +209,11 @@ register_deactivation_hook( __FILE__, 'aponst_deactivate' );
 // ── Load and run the plugin ───────────────────────────────────────────────────
 require_once APONST_PATH . 'includes/class-aponst.php';
 require_once APONST_PATH . 'includes/class-aponst-activator.php';
+// The AncestorPress Support Copilot (the shared BWD module, vendored in
+// includes/support-copilot/), in both editions, required here at file scope so it
+// takes part in the module's newest-wins negotiation at plugins_loaded.
+require_once APONST_PATH . 'includes/class-aponst-support-copilot-boot.php';
+APONST_Support_Copilot_Boot::register();
 /**
  * Run database table creation/update check on every admin load.
  *

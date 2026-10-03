@@ -108,7 +108,8 @@ class Gedcom_Exporter {
 	 * returns the complete file content as a string. No files are written to
 	 * the public filesystem.
 	 *
-	 * Subset option (0.10.0, additive - spec-02 P2 "download this branch"):
+	 * Subset option (0.10.0, additive): shared subset-export support used by
+	 * any suite consumer that exports a selected set of records.
 	 * $args['person_ids'] = array of personIDs to include. Families are kept
 	 * when any partner or child is in the set, with pointers to excluded
 	 * records stripped; events/notes/citations follow their record; sources,
@@ -171,7 +172,18 @@ class Gedcom_Exporter {
 		}
 
 		// Load all data into memory-efficient lookups.
-		$people   = People_Table::get_by_tree( $this->gedcom_slug, array( 'include_living' => true ) );
+		// Everyone in the tree, private people included (written with RESN
+		// privacy below). The caller owns privacy policy and expresses it as a
+		// person_ids subset; get_by_tree() has excluded private rows by default
+		// since 0.21.0, which silently dropped them from every full export -
+		// all of them when 'import as private' was on (0.24.7).
+		$people   = People_Table::get_by_tree(
+			$this->gedcom_slug,
+			array(
+				'include_living'  => true,
+				'include_private' => true,
+			)
+		);
 		$families = Families_Table::get_by_tree( $this->gedcom_slug );
 
 		// Index events by persfamID for O(1) lookup during write.

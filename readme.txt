@@ -4,7 +4,7 @@ Tags: one-name study, surname, genealogy, family history, surname distribution
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,7 +96,7 @@ The county and country maps use openly licensed boundary data. UK county boundar
 This plugin bundles the following open-source libraries. All are GPL-compatible.
 
 * [php-gedcom](https://github.com/mrkrstphr/php-gedcom) by Kristopher Wilson - MIT licence. A namespaced GEDCOM library bundled with the shared AncestorPress Core, used by the suite's GEDCOM import/export services.
-* [Freemius WordPress SDK](https://github.com/Freemius/wordpress-sdk) by Freemius - MIT licence. Used for licence management on the Pro plan.
+* [Freemius WordPress SDK](https://github.com/Freemius/wordpress-sdk) by Freemius - GPLv3. Used for licence management on the Pro plan.
 
 = Privacy and data =
 
@@ -167,7 +167,42 @@ One-place studies deserve their own tool, built place-first - it is on the Ances
 6. The worldwide distribution map (Pro) - the name's emigration story by country.
 7. A public study page - registered spellings and the searchable occurrence index, in the Heritage display style.
 
+== External services ==
+
+= Freemius =
+
+Purpose: optional account connection, licence administration, checkout for the Pro edition and usage diagnostics, provided by Freemius, Inc. This free package is updated from WordPress.org.
+
+When: only if you opt in, connect or manage an account or licence, use checkout, or consent to diagnostics. If you skip the opt-in, everything in the free edition still works.
+
+Data: the site address, the administrator email you provide, plugin and WordPress versions and licence identifiers; usage diagnostics only with consent. Your study data is never sent.
+
+Terms: https://freemius.com/terms/
+Privacy: https://freemius.com/privacy/
+
+= AncestorPress Support Service =
+
+Purpose: the optional Help assistant, the AncestorPress Support Copilot, answers questions about using the plugin. Where an AI provider is connected in WordPress (Settings > Connectors), that provider answers first, at your own cost, and the [AncestorPress Support Service](https://bwtlsupport.com/), provided by Black and White Trading Ltd, supplies the matching documentation; if that provider cannot answer and the site is connected to the service, the assistant automatically falls back to the service. Where none is connected, the service answers a few questions a month itself, free. The assistant is read-only.
+
+When: nothing is sent until an administrator opens the assistant and accepts its privacy notice. The acceptance is recorded with who gave it and when, and can be withdrawn on the Support screen.
+
+Answered by your own AI provider: your question and chat history go only to that provider. The service is asked only for documentation, and receives the site address, the plugin and its version, the admin screen, and any Freemius installation ID or support token - never your question.
+
+Answered by the service (no AI provider connected, or your AI provider's answer failed - in either case only when the site is connected through the Freemius opt-in or a support token on the Support screen): the question and up to 20 recent chat messages; the site address and any Freemius installation ID or support token, to authorise the request; this plugin's version, the versions of other active plugins whose folders begin "ap-" or "ancp-", the admin screen, and your database version, the core library version, and how many studies and surname variants you have - never their contents. Your study data is never sent: no surname, variant, person, family, event, source or record leaves your site, only the counts. The free plan answers a limited number of questions a month.
+
+Tickets: with a licence or support token, only when you open the ticket form and click "Create ticket" does the plugin also send the conversation, the details above, the question category, the contact email you enter (pre-filled with your WordPress account email) and the first and last name from your WordPress profile; these are kept as a support ticket. On the free plan no ticket form is offered, so none of this is sent, and help from a person is on the WordPress.org support forum.
+
+Retention: questions are not stored, and the conversation stays in your browser until you leave the page. Authorisation checks are cached for up to 12 hours; rate-limit and free-plan counters are kept against a hash of your host name (monthly counts for about 40 days); daily usage counters with no site identifier are kept for up to 180 days. Please do not paste details of living people into a question.
+
+Terms: https://ancestorpress.com/terms/
+Privacy: https://ancestorpress.com/privacy-policy/
+
 == Changelog ==
+
+= 1.2.0 =
+* New: an optional Help assistant, the AncestorPress Support Copilot, answers questions about using the plugin - on your own AI provider where one is connected in WordPress (Settings > Connectors), at your own cost, otherwise through the AncestorPress Support Service, which answers a few questions a month free. Nothing is sent until an administrator opens it and accepts its privacy notice. See External services for exactly what is sent in each case.
+* Fixed: GEDCOM export left out every person marked private - all of them on a site where new imports are set to private. Private people are now included, marked as private in the file.
+* The shared AncestorPress core is updated; other AncestorPress plugins on the same site use the newest copy installed.
 
 = 1.1.0 =
 * Saveable import templates are now FREE. Your workbook's column matching is remembered by heading and re-applied in one click; templates already saved under Pro are carried over automatically.
@@ -201,6 +236,9 @@ One-place studies deserve their own tool, built place-first - it is on the Ances
 * Initial public release: one-name study management with Guild-exact variant and deviant handling, keyboard-first occurrence entry, CSV importer with prebuilt FreeBMD and census matching, one-click public study pages, distribution table and UK & Ireland historic-county map, three display styles, and complete CSV plus GEDCOM export. Pro: worldwide distribution map and saveable import templates.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds the optional Help assistant, and GEDCOM export no longer leaves out people marked private.
 
 = 1.0.5 =
 Internal code prefix finalised; existing study pages are migrated automatically. If you placed a study shortcode in a widget by hand, change its `[apon_...]` tag to `[aponst_...]`.

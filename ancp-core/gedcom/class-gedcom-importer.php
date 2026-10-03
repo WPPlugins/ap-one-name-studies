@@ -73,6 +73,9 @@ class Gedcom_Importer {
 	 */
 	private static $media_first = array();
 
+	/** @var int Person inserts that failed during the current run (F3 truthful reporting). */
+	private static $people_failed = 0;
+
 	/**
 	 * Run the GEDCOM import.
 	 *
@@ -152,12 +155,14 @@ class Gedcom_Importer {
 			self::$inline_media_seq = 1;
 			self::$media            = 0;
 			self::$media_first      = array();
+			self::$people_failed    = 0;
 			// Source records first so citations always have a target (0.7.0);
 			// media records likewise before the OBJE links that point at them (0.9.0).
 			$result['repositories'] = self::import_repositories( $gedcom_obj->getRepo(), $gedcom_slug );
 			$result['sources']      = self::import_sources( $gedcom_obj->getSour(), $gedcom_slug );
 			$result['media_records'] = self::import_media( $gedcom_obj->getObje(), $gedcom_slug );
 			$result['people']       = self::import_individuals( $gedcom_obj->getIndi(), $gedcom_slug, $top_notes );
+			$result['people_failed'] = self::$people_failed;
 			$result['families']     = self::import_families( $gedcom_obj->getFam(), $gedcom_slug );
 			$result['citations']    = self::$citations;
 			$result['media']        = self::$media;
@@ -484,6 +489,11 @@ class Gedcom_Importer {
 		// living and suppressed in public view.
 		$living_cutoff = (int) get_option( 'apft_ft_living_year_cutoff', 100 );
 
+		// Import-privacy default (Settings): when on, every imported person is
+		// marked private until explicitly made public. An explicit GEDCOM RESN
+		// confidential/privacy restriction always forces private regardless.
+		$private_default = (int) get_option( 'apft_ft_private_default', 0 );
+
 		foreach ( $individuals as $indi ) {
 
 			$personID = (string) $indi->getId();
@@ -510,10 +520,60 @@ class Gedcom_Importer {
 				$title    = (string) $name_obj->getNpfx();
 				$suffix   = (string) $name_obj->getNsfx();
 
-				// Fall back to parsing the full name string if structured parts are empty.
-				$firstname = $givn ?: wp_strip_all_tags( trim( str_replace( array( '/', '\\' ), array( ' ', '' ), (string) $name_obj->getName() ) ) );
+				$firstname = $givn;
 				$lastname  = $surn;
 				$lnprefix  = $spfx;
+
+				// Structured GIVN/SURN sub-tags win when present. When they are
+				// absent the name still carries its parts, in the GEDCOM 5.5.1
+				// convention "Given /Surname/ Suffix" - Family Tree Maker and
+				// several other programs export names that way and nothing
+				// else. The previous fallback merely replaced the slashes with
+				// spaces, so the WHOLE name landed in the given-name field and
+				// the surname stayed empty, which also left the surname index
+				// unpopulated (support ticket, 3 October 2026).
+				//
+				// This reads what the file records rather than guessing: the
+				// text between the slashes IS the surname as recorded.
+				if ( '' === $firstname || '' === $lastname ) {
+					$raw = wp_strip_all_tags( trim( (string) $name_obj->getName() ) );
+
+					if ( preg_match( '#^([^/]*)/([^/]*)/?(.*)$#', $raw, $parts ) ) {
+						$before = trim( $parts[1] );
+						$after  = isset( $parts[3] ) ? trim( $parts[3] ) : '';
+
+						// GEDCOM records name parts in the order the person's
+						// culture uses, so "/Kovacs/ Janos" is surname-first:
+						// with nothing before the surname, what follows it is
+						// the given name, not a suffix (0.24.6).
+						$surname_first = ( '' === $before && '' !== $after );
+						$given_part    = $surname_first ? $after : $before;
+						$suffix_part   = $surname_first ? '' : $after;
+
+						// suffix is varchar(50): anything longer is not a
+						// suffix, and storing it would fail the whole person's
+						// insert. Keep it with the given names instead.
+						if ( function_exists( 'mb_strlen' ) ? mb_strlen( $suffix_part ) > 50 : strlen( $suffix_part ) > 50 ) {
+							$given_part  = trim( $given_part . ' ' . $suffix_part );
+							$suffix_part = '';
+						}
+
+						if ( '' === $firstname ) {
+							$firstname = $given_part;
+						}
+						if ( '' === $lastname ) {
+							$lastname = trim( $parts[2] );
+						}
+						// Trailing text after a given name is a suffix ("Jr",
+						// "III"), but never overwrite an explicit NSFX.
+						if ( '' === $suffix ) {
+							$suffix = $suffix_part;
+						}
+					} elseif ( '' === $firstname ) {
+						// No slashes at all: the whole string is a given name.
+						$firstname = $raw;
+					}
+				}
 			}
 
 			// Sex.
@@ -622,6 +682,12 @@ class Gedcom_Importer {
 				}
 			}
 
+			// Privacy: honour an explicit GEDCOM restriction (RESN confidential or
+			// privacy) and the import-private default. 'locked' is an edit lock,
+			// not a display restriction, so it does not force private here.
+			$resn    = strtolower( trim( (string) $indi->getResn() ) );
+			$private = ( $private_default || in_array( $resn, array( 'confidential', 'privacy' ), true ) ) ? 1 : 0;
+
 			// Insert the person.
 			$person_id = People_Table::insert( array(
 				'gedcom'       => $gedcom,
@@ -652,9 +718,13 @@ class Gedcom_Importer {
 				'confplace'    => sanitize_text_field( $confplace ),
 				'metaphone'    => $lastname ? metaphone( $lastname ) : '',
 				'living'       => $living,
+				'private'      => $private,
 			) );
 
 			if ( ! $person_id ) {
+				// Do not silently drop the record: count the failure so the
+				// caller can report a truthful partial result (F3).
+				self::$people_failed++;
 				continue;
 			}
 
