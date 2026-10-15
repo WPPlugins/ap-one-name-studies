@@ -4,7 +4,7 @@ Tags: one-name study, surname, genealogy, family history, surname distribution
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -199,6 +199,10 @@ Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
 
+= 1.2.1 =
+* Updated Freemius SDK to the latest version.
+* Changed: the plugin menu now shows a Support link instead of the Contact Us form. Pro customers are taken to the AncestorPress support desk; free users are taken to the plugin's WordPress.org support forum.
+
 = 1.2.0 =
 * New: an optional Help assistant, the AncestorPress Support Copilot, answers questions about using the plugin - on your own AI provider where one is connected in WordPress (Settings > Connectors), at your own cost, otherwise through the AncestorPress Support Service, which answers a few questions a month free. Nothing is sent until an administrator opens it and accepts its privacy notice. See External services for exactly what is sent in each case.
 * Fixed: GEDCOM export left out every person marked private - all of them on a site where new imports are set to private. Private people are now included, marked as private in the file.
@@ -236,6 +240,9 @@ Privacy: https://ancestorpress.com/privacy-policy/
 * Initial public release: one-name study management with Guild-exact variant and deviant handling, keyboard-first occurrence entry, CSV importer with prebuilt FreeBMD and census matching, one-click public study pages, distribution table and UK & Ireland historic-county map, three display styles, and complete CSV plus GEDCOM export. Pro: worldwide distribution map and saveable import templates.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Updates the bundled Freemius SDK and adds a Support link to the plugin menu. Recommended for all users.
 
 = 1.2.0 =
 Adds the optional Help assistant, and GEDCOM export no longer leaves out people marked private.

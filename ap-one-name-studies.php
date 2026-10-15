@@ -11,7 +11,7 @@
  * Plugin Name:       AP One-Name Studies
  * Plugin URI:        https://ancestorpress.com/ap-one-name-studies-wordpress-plugin/
  * Description:       Publish your one-name study on your own WordPress site: surname variants, a searchable occurrence index, distribution maps and full data export - your data in your own database.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APONST_VERSION', '1.2.0' );
+define( 'APONST_VERSION', '1.2.1' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -125,7 +125,8 @@ if ( function_exists( 'aponst_fs' ) ) {
                     'is_org_compliant' => true,
                     'menu'             => array(
                         'slug'    => 'aponst',
-                        'support' => false,
+                        'support' => true,
+                        'contact' => false,
                     ),
                     'is_live'          => true,
                 ) );
@@ -134,6 +135,13 @@ if ( function_exists( 'aponst_fs' ) ) {
         }
 
         aponst_fs();
+        // The SDK hardcodes the Support Forum link to WordPress.org and
+        // never reads the plan's support fields, so route it here.
+        aponst_fs()->add_filter( 'support_forum_url', function ( $url ) {
+            // Paying customers get the support desk; everyone else gets
+            // the WordPress.org forum URL this filter is handed by default.
+            return ( aponst_fs()->is_paying() ? 'https://bwtlsupport.com/ancestorpress-one-name-studies/' : $url );
+        } );
         do_action( 'aponst_fs_loaded' );
     }
     /**
