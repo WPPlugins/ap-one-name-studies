@@ -11,7 +11,7 @@
  * Plugin Name:       AP One-Name Studies
  * Plugin URI:        https://ancestorpress.com/ap-one-name-studies-wordpress-plugin/
  * Description:       Publish your one-name study on your own WordPress site: surname variants, a searchable occurrence index, distribution maps and full data export - your data in your own database.
- * Version:           1.2.1
+ * Version:           1.2.2
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APONST_VERSION', '1.2.1' );
+define( 'APONST_VERSION', '1.2.2' );
 /**
  * Plugin directory path and URL constants.
  */
