@@ -505,7 +505,7 @@ class APONST_Admin {
 			'description'     => isset( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '',
 			'contact_email'   => isset( $_POST['contact_email'] ) ? sanitize_email( wp_unslash( $_POST['contact_email'] ) ) : '',
 			'is_public'       => empty( $_POST['is_public'] ) ? 0 : 1,
-			'display_style'   => $this->sanitize_display_style( isset( $_POST['display_style'] ) ? sanitize_key( wp_unslash( $_POST['display_style'] ) ) : '' ),
+			'display_style'   => self::sanitize_display_style( isset( $_POST['display_style'] ) ? sanitize_key( wp_unslash( $_POST['display_style'] ) ) : '' ),
 		);
 
 		if ( '' === $data['study_name'] ) {
@@ -856,7 +856,7 @@ class APONST_Admin {
 	 * @param  string $style Submitted style key.
 	 * @return string
 	 */
-	private function sanitize_display_style( $style ) {
+	public static function sanitize_display_style( $style ) {
 		return in_array( $style, array( 'modern', 'none' ), true ) ? $style : 'heritage';
 	}
 

@@ -11,7 +11,7 @@
  * Plugin Name:       AP One-Name Studies
  * Plugin URI:        https://ancestorpress.com/ap-one-name-studies-wordpress-plugin/
  * Description:       Publish your one-name study on your own WordPress site: surname variants, a searchable occurrence index, distribution maps and full data export - your data in your own database.
- * Version:           1.2.2
+ * Version:           1.3.0
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            AncestorPress
@@ -30,7 +30,7 @@ if ( !defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'APONST_VERSION', '1.2.2' );
+define( 'APONST_VERSION', '1.3.0' );
 /**
  * Plugin directory path and URL constants.
  */
@@ -167,6 +167,8 @@ if ( function_exists( 'aponst_fs' ) ) {
  * @return void
  */
 function aponst_fs_uninstall_cleanup() {
+    // The review prompt's first-seen record and this plugin's own stored answers.
+    APONST_Review_Prompt_Boot::uninstall();
     global $wpdb;
     $opted_in = get_option( 'aponst_delete_data_on_uninstall' );
     delete_option( 'aponst_version' );
@@ -222,6 +224,13 @@ require_once APONST_PATH . 'includes/class-aponst-activator.php';
 // takes part in the module's newest-wins negotiation at plugins_loaded.
 require_once APONST_PATH . 'includes/class-aponst-support-copilot-boot.php';
 APONST_Support_Copilot_Boot::register();
+// WordPress.org review prompt (the shared BWD module, vendored in
+// includes/review-prompt/), in both editions and identical in each, required here
+// at file scope so it takes part in the module's newest-wins negotiation at
+// plugins_loaded. It asks once the user has had a real success, and every answer
+// is stored, so a dismissed ask never comes back.
+require_once APONST_PATH . 'includes/class-aponst-review-prompt-boot.php';
+APONST_Review_Prompt_Boot::register();
 /**
  * Run database table creation/update check on every admin load.
  *

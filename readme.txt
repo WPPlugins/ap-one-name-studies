@@ -2,9 +2,9 @@
 Contributors: ancestorpress
 Tags: genealogy, family history, family tree, one-name study, surname
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,7 @@ Built by [AncestorPress](https://ancestorpress.com) - tools for family history, 
 Add the worldwide picture:
 
 - **The worldwide distribution map** - the name's emigration story by country, with your UK and Ireland county work rolled up automatically
+- **Connect your own AI assistant** - let Claude, ChatGPT or another assistant read your study and add or correct records for you, through an MCP connector plugin; private and living people are hidden unless you choose otherwise
 - Coming to Pro: distribution over time (census and GRO period presets), Guild register-ready study reports, the reconstitution workbench, and record-collection backing
 
 ---
@@ -72,10 +73,14 @@ Your data stays on your server, stored in your own WordPress database - not uplo
 
 AP One-Name Studies is one of a small family of AncestorPress tools for publishing family history research. Each works on its own, and all are free on WordPress.org:
 
-* [AP Family Trees](https://wordpress.org/plugins/ap-family-trees/) - publish beautiful, interactive family trees: charts and member profiles on any page. Shares its data core with One-Name Studies - reconstitute families from your study and publish them through Family Trees from the very same data, with no re-entry and no export/import round-trip.
+* [AP Family Trees](https://wordpress.org/plugins/ap-family-trees/) - publish beautiful, interactive family trees: charts and member profiles on any page. Shares its data core with One-Name Studies - reconstitute families from your study and publish them through Family Trees from the very same data, with no re-entry and no export/import round-trip. Translated into 11 languages, including French, German and Spanish.
 * [AP Family Archive](https://wordpress.org/plugins/ap-family-archive/) - publish your family history as a complete website: a person page for every ancestor, family group pages, a surname index and full search, with living people protected automatically.
 * [AP Family Research](https://wordpress.org/plugins/ap-family-research/) - the private workbench behind the published tree: capture certificates, photos and notes as artefacts, work your research questions, and log every search, including the ones that found nothing. Nothing it holds is ever published; a proven conclusion is promoted into the shared data core with its citations attached.
 * [AP One-Place Studies](https://wordpress.org/plugins/ap-one-place-studies/) - give a one-place study a home on your own site: the records of a parish, village, street or house as a searchable occurrence index, place and household pages, and full export.
+
+= Free family history newsletter =
+
+Interested in genealogy? Our sister site, [Family History Zone](https://familyhistory.zone/subscribe/), has a free email newsletter with genealogy news, new record releases and research guides.
 
 ---
 
@@ -198,6 +203,12 @@ Terms: https://ancestorpress.com/terms/
 Privacy: https://ancestorpress.com/privacy-policy/
 
 == Changelog ==
+
+= 1.3.0 =
+* New (Pro): AI access to your study. Connect your own AI assistant - any MCP client, such as Claude - to your site and have it read AND edit your one-name study: summarise the study, list your variants and deviants, search the occurrence index, read the distribution, and, when you ask it to, add, edit or delete occurrences and variants and update your study settings. Your site is the data source - the plugin never calls an AI model, stores no API key, and sends nothing anywhere itself; your own assistant does the work against your own data.
+* Privacy, off by default: your AI assistant cannot see records marked private, or occurrences linked to a living person, until an administrator allows it on the new AI Assistant screen. Deletions are permanent. The tools that delete are marked that way, and most assistants ask you before using one.
+* Needs WordPress 6.9 or newer (for the WordPress Abilities API) and an MCP adapter on your site. On older WordPress the plugin works exactly as before and the AI features stay dormant - nothing is broken.
+* The shared AncestorPress core library is updated; other AncestorPress plugins on the same site use the newest copy installed.
 
 = 1.2.2 =
 * Housekeeping: tidied the notes bundled with the Freemius SDK. No change to how the plugin works.
